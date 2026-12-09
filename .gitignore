@@ -1,0 +1,27 @@
+# Python & Virtual Environment
+venv/
+.venv/
+__pycache__/
+*.py[cod]
+*.pyo
+*.pyd
+
+# Django & Local Databases
+*.sqlite3
+/staticfiles/
+/media/
+
+# Secrets, Environment Variables & AWS IoT Certificates
+.env
+.env.*
+certs/
+*.pem
+*.key
+*.crt
+*.p12
+
+# IDEs & OS Files
+.idea/
+.vscode/
+.DS_Store
+Thumbs.db
