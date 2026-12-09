@@ -32,6 +32,14 @@ Base topic prefix: `ICU1/Doctor<Name>/Bed<1..16>`
 - **Remote Prescription (`/mobilePrescriptionToDesktop`):**
   `{"type": "prescription", "bed": "1", "doctor": "<emp_id>", "prescription": "<text>"}`
 
-- **Remote NIBP Start / Stop (`/mobileToDesktop`):**
-  `{"type": "nibp_command", "bed": "1", "doctor": "<emp_id>", "action": "start"}`
-  *(Allowed `"action"` values: `"start"`, `"stop"`; acknowledged via `/desktopToMobile`)*
+## 6. NIBP Command (`/mobileToDesktop`)
+Supports three measurement modes coordinated between the Web App and Desktop Hospital CMS (acknowledged via `/desktopToMobile`):
+
+1. **Manual Mode (Single On-Demand Start / Stop):**
+   `{"type": "nibp_command", "bed": "1", "doctor": "<emp_id>", "mode": "manual", "action": "start"}`
+   *(Allowed `"action"` values: `"start"`, `"stop"`)*
+2. **Auto Mode (Periodic Interval Scheduling):**
+   `{"type": "nibp_command", "bed": "1", "doctor": "<emp_id>", "mode": "auto", "action": "start", "interval_minutes": 15}`
+3. **Static Mode (Back-to-Back STAT Cycle Burst):**
+   `{"type": "nibp_command", "bed": "1", "doctor": "<emp_id>", "mode": "static", "action": "start", "count": 5}`
+   *(Executes `count` consecutive cuff inflation/measurement cycles back-to-back and stops automatically after the final reading)*
