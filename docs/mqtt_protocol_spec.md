@@ -31,3 +31,7 @@ Base topic prefix: `ICU1/Doctor<Name>/Bed<1..16>`
   `{"type": "alarm_setting", "bed": "1", "doctor": "<emp_id>", "title": "Heart Rate (HR / PR)", "unit": "bpm", "field": "low", "value": 55}`
 - **Remote Prescription (`/mobilePrescriptionToDesktop`):**
   `{"type": "prescription", "bed": "1", "doctor": "<emp_id>", "prescription": "<text>"}`
+
+- **Remote NIBP Start / Stop (`/mobileToDesktop`):**
+  `{"type": "nibp_command", "bed": "1", "doctor": "<emp_id>", "action": "start"}`
+  *(Allowed `"action"` values: `"start"`, `"stop"`; acknowledged via `/desktopToMobile`)*
